@@ -6,7 +6,7 @@ resource "aws_instance" "ec2"{
     ami = "var.ami"
     instance_type = "var.instance_type"
     key_name = "var.key_name"
-    vpc_security_group_ids = [data.aws_security_group.default_sg]
+    vpc_security_group_ids = [data.aws_security_group.default_sg.id]
     user_data = file("./user_data.sh")
     tags {
         Name = "myserver"
