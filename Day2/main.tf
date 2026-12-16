@@ -8,7 +8,7 @@ resource "aws_instance" "ec2"{
     key_name = "var.key_name"
     vpc_security_group_ids = [data.aws_security_group.default_sg.id]
     user_data = file("./user_data.sh")
-    tags {
+    tags={
         Name = "myserver"
     }
     root_block_device{

@@ -5,3 +5,5 @@ user_data = <<-EOF
     systemctl start nginx
     systemctl enable nginx
     EOF
+
+    
