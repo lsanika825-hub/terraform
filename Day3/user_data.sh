@@ -1,7 +1,8 @@
-output "public_ip" {
-    value = aws_instance.ec2.public_ip
-}
+user_data = <<-EOF
+#!/bin/bash
+dnf update -y
+dnf install nginx -y
+systemctl start nginx
+systemctl enable nginx
 
-output "sg_id" {
-    value = aws_security_group.sg.id 
-}
+EOF
