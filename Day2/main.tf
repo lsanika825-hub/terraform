@@ -7,7 +7,7 @@ resource "aws_instance" "ec2"{
     instance_type = "var.instance_type"
     key_name = "var.key_name"
     vpc_security_group_ids = [data.aws_security_group.default_sg]
-    user_data = file["/root/terraform/Day2/data_user.sh"]
+    user_data = file["/root/terraform/Day2/user_data.sh"]
     tags {
         Name = "myserver"
     }
