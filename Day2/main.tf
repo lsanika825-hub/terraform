@@ -1,5 +1,5 @@
 data "aws_security_group" "default_sg"{
-    Name = "default"
+    name ="default"
 }
 
 resource "aws_instance" "ec2"{
