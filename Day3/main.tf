@@ -39,7 +39,7 @@ resource "aws_instance" "ec2" {
     key_name = var.key_name
     vpc_security_group_ids = [aws_security_group.sg.id]
     depends_on = [ aws_security_group.sg ] #explicit dependency
-    user_data = file("/root/b36-terraform/Day-3/user_data.sh")
+    user_data = file("${path.module}/user_data.sh")
     tags = {
         Name = "my_instance"
     }
