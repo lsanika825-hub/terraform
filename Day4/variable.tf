@@ -27,7 +27,7 @@ variable "instance_type" {
 }
 
 variable "key_name" {
-    default = "rohit"
+    default = "sanika"
 }
 
 variable "volume_size" {

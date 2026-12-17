@@ -1,4 +1,4 @@
-Provider "aws"{
-    regions ="us-west-2"
+provider "aws"{
+    region ="us-west-2"
     profile = "dev"
 }
