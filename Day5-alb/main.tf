@@ -2,24 +2,12 @@ data "aws_vpc" "default" {
     default = true
 }
 
-resource "aws_lb_target_group" "my_lb" {
-  name     = "my-load-balancer"
-  port     = 80
-  protocol = "HTTP"
-  vpc_id   = aws_vpc.default.id
-  health_check {
-    path                = "/"
-  }
-  tags = {
-    Name = "my-load-balancer"
-  }
-}
 
 ##create security group for the load balancer
-resource "aws_security_group" "lb_sg" {
+resource "aws_security_group" "sg" {
   name        = "my_sg"
   description = "Security group for the load balancer"
-  vpc_id      = aws_vpc.default.id
+  vpc_id      = data.aws_vpc.default.id
 
   ingress {
     from_port   = 80
@@ -38,8 +26,21 @@ resource "aws_security_group" "lb_sg" {
   }
 }
 
+resource "aws_lb_target_group" "tg" {
+  name     = "my-load-balancer"
+  port     = 80
+  protocol = "HTTP"
+  vpc_id   = data.aws_vpc.default.id
+  health_check {
+    path                = "/"
+  }
+  tags = {
+    Name = "my-load-balancer"
+  }
+}
+
 ##create load balancer
-resource "aws_lb" "my_lb" {
+resource "aws_lb" "alb" {
   name               = "my-load-balancer"
   internal           = false
   load_balancer_type = "application"
@@ -52,24 +53,24 @@ resource "aws_lb" "my_lb" {
 }
 
 ## create listener for the load balancer
-resource "aws_lb_listener" "my_listener" {
-  load_balancer_arn = aws_lb.my_lb.arn
+resource "aws_lb_listener" "lb_listener" {
+  load_balancer_arn = aws_lb.alb.arn
   port              = "80"
   protocol          = "HTTP"
 
   default_action {
     type             = "forward"
-    target_group_arn = aws_lb_target_group.my_lb.arn
+    target_group_arn = aws_lb_target_group.tg.arn
   }
 }
 
 ## create launch template for the EC2 instances
-resource "aws_launch_template" "my_launch_template" {
+resource "aws_launch_template" "lt" {
   name_prefix   = "my-launch-template"
   image_id      = "ami-0d8b9c31ac1c908f3"
   instance_type = t3.micro
   key_name      = "sanika"
-  vpc_security_group_ids = [aws_security_group.lb_sg.id]
+  vpc_security_group_ids = [aws_security_group.sg.id]
   user_data = file("${path.module}/user_data.sh")
 }
 
