@@ -1,5 +1,5 @@
 module "vpc" {
-    source = "./module/vpc"
+    source = "./vpc"
     vpc_cidr = "10.0.0.0/16"
     public_cidr = "10.0.0.0/22"
     private_cidr = "10.0.4.0/22"
@@ -10,7 +10,7 @@ module "vpc" {
 }
 
 module "ec2" {
-    source = "./module/ec2"
+    source = "./ec2"
     ami = "ami-0d8b9c31ac1c908f3"
     instance_type = "t3.micro"
     key_name = "sanika"
