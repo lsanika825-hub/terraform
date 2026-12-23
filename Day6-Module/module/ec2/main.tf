@@ -5,7 +5,7 @@ resource "aws_instance" "public_instance" {
     subnet_id = var.public_subnet
     vpc_security_group_ids = [var.sg_id]
     associate_public_ip_address = true 
-    user_data = file("/root/b36-terraform/Day-6-module/module/ec2/user_data.sh")
+    user_data = file("/root/terraform/Day6-Module/module/ec2/user_data.sh")
     tags = {
         Name = "public_instance"
     }

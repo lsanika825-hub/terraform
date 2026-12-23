@@ -1,5 +1,5 @@
 resource "aws_vpc" "my_vpc" {
-  cidr_block = vpc_cidr
+  cidr_block = var.vpc_cidr
   tags = {
     Name = "my-vpc"
   }
@@ -7,8 +7,8 @@ resource "aws_vpc" "my_vpc" {
 
 resource "aws_subnet" "public_subnet" {
   vpc_id            = aws_vpc.my_vpc.id
-  cidr_block        = public_cidr
-  availability_zone = public_az
+  cidr_block        = var.public_cidr
+  availability_zone = var.public_az
   map_public_ip_on_launch = true
   tags = {
     Name = "public-subnet"
@@ -17,8 +17,8 @@ resource "aws_subnet" "public_subnet" {
 
 resource "aws_subnet" "private_subnet" {
   vpc_id            = aws_vpc.my_vpc.id
-  cidr_block        = private_cidr
-  availability_zone = private_az
+  cidr_block        = var.private_cidr
+  availability_zone = var.private_az
   map_public_ip_on_launch = false
   tags = {
     Name = "private-subnet"
